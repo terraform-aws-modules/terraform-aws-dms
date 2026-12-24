@@ -110,6 +110,8 @@ module "database_migration_service" {
 }
 ```
 
+> **Note:** For PostgreSQL / Aurora PostgreSQL target endpoints using `secrets_manager_arn`, set `postgres_settings = { max_file_size = 32768, execute_timeout = 60 }` explicitly. Leaving `postgres_settings` unset can result in `MaxFileSize = 0`, which causes batch apply tasks to hang silently.
+
 ### Combinations
 
 Within DMS you can have multiple combinations of resources depending on your use case. For example (not an exhaustive list of possible combinations):
